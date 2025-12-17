@@ -1,0 +1,187 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * EY Design System v2.0 - "Lumina" (Cinematic Dark Mode)
+   * Core Palette:
+   * - EY Charcoal (#2E2E38) -> Deepened for contrast
+   * - EY Yellow (#FFE600) -> Used for luminescence and focus
+   * - Slate Grey (#747480) -> Used for muted depth
+   */
+  :root {
+    /* Base: Deep Matte Charcoal */
+    --background: 230 15% 12%; 
+    --foreground: 0 0% 98%;
+
+    /* Cards: Glassy Charcoal */
+    --card: 230 18% 14%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 230 18% 14%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary: The EY Yellow Glow */
+    --primary: 48 100% 50%; /* #FFE600 */
+    --primary-foreground: 230 20% 10%;
+
+    /* Secondary: Muted Slate */
+    --secondary: 230 12% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 12% 20%;
+    --muted-foreground: 230 10% 65%;
+
+    --accent: 48 100% 50%;
+    --accent-foreground: 230 20% 10%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders are subtle and translucent */
+    --border: 230 15% 25%;
+    --input: 230 15% 20%;
+    --ring: 48 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar specifics */
+    --sidebar-background: 230 15% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 48 100% 50%;
+    --sidebar-primary-foreground: 230 20% 10%;
+    --sidebar-accent: 230 15% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 230 15% 20%;
+    --sidebar-ring: 48 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* --- CUSTOM SCROLLBARS (Sleek & Integrated) --- */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border/40 rounded-full transition-colors;
+    backdrop-filter: blur(4px);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/80; /* Glows yellow on hover */
+    box-shadow: 0 0 10px hsla(var(--primary), 0.5);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Subtle background grain for texture */
+    background-image: 
+      radial-gradient(circle at 50% 0%, hsla(var(--primary), 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, hsla(230, 20%, 30%, 0.1) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* --- 3D / GLASSMORPHISM UTILITIES --- */
+  
+  /* The "Expensive Card" Look */
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-xl border border-white/5 shadow-2xl;
+    box-shadow: 
+      0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+      0 2px 4px -1px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05); /* Top rim light */
+  }
+
+  /* Buttons that feel clickable */
+  .btn-3d {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+      0 1px 0 0 rgba(255,255,255,0.1) inset,
+      0 -1px 0 0 rgba(0,0,0,0.2) inset,
+      0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  .btn-3d:active {
+    transform: translateY(1px);
+    box-shadow: 
+      0 1px 0 0 rgba(255,255,255,0.05) inset,
+      0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  /* Animated Inputs */
+  .input-glow:focus {
+    box-shadow: 0 0 0 2px hsla(var(--primary), 0.3), 0 0 15px hsla(var(--primary), 0.2);
+    border-color: hsla(var(--primary), 0.8);
+  }
+
+  /* --- ANIMATIONS --- */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-ticker {
+    animation: ticker 40s linear infinite;
+  }
+
+  /* --- TYPOGRAPHY --- */
+  h1 { @apply text-4xl font-bold tracking-tight text-foreground drop-shadow-sm; }
+  h2 { @apply text-3xl font-bold tracking-tight text-foreground drop-shadow-sm; }
+  h3 { @apply text-2xl font-semibold tracking-tight text-foreground; }
+}
+
+/* --- OVERRIDES FOR SPECIFIC UI LIBRARIES --- */
+
+/* Tooltips */
+[data-radix-popper-content-wrapper] {
+  z-index: 100 !important;
+}
+
+/* Charts (Recharts) overrides for dark mode */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: hsla(230, 15%, 30%, 0.5);
+}
+
+.recharts-text {
+  fill: hsla(230, 10%, 70%, 1) !important;
+  font-size: 11px;
+}
+
+.recharts-tooltip-cursor {
+  fill: hsla(var(--primary), 0.1) !important;
+}
